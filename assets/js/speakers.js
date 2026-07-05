@@ -4,6 +4,7 @@
 	var data = window.zaanSdtData || {};
 	var grid = document.querySelector('[data-zaan-sdt-grid]');
 	var filter = document.querySelector('[data-zaan-sdt-organization-filter]');
+	var sort = document.querySelector('[data-zaan-sdt-speaker-sort]');
 	var status = document.querySelector('[data-zaan-sdt-status]');
 	var modal = document.querySelector('[data-zaan-sdt-modal]');
 	var bookingForm = document.querySelector('[data-zaan-sdt-booking-form]');
@@ -58,6 +59,9 @@
 		var params = new URLSearchParams();
 		if (filter.value) {
 			params.set('organization', filter.value);
+		}
+		if (sort && sort.value) {
+			params.set('sort', sort.value);
 		}
 
 		grid.classList.add('zaan-sdt-is-loading');
@@ -136,6 +140,10 @@
 		filter.addEventListener('change', filterSpeakers);
 	}
 
+	if (sort) {
+		sort.addEventListener('change', filterSpeakers);
+	}
+
 	document.addEventListener('click', function (event) {
 		var bookButton = event.target.closest('[data-zaan-sdt-book-speaker]');
 		var closeButton = event.target.closest('[data-zaan-sdt-modal-close]');
@@ -159,4 +167,3 @@
 		bookingForm.addEventListener('submit', submitBooking);
 	}
 }());
-

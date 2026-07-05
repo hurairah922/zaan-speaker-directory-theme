@@ -10,6 +10,7 @@
 	--zaan-sdt-color-accent-dark: #9b6b18;
 	--zaan-sdt-color-success: #1f7a4d;
 	--zaan-sdt-color-error: #a33a2b;
+	--zaan-sdt-card-radius: 64px;
 	--zaan-sdt-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -120,10 +121,16 @@ body {
 	text-transform: uppercase;
 }
 
+.zaan-sdt-controls {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	min-width: min(100%, 580px);
+}
+
 .zaan-sdt-filter {
 	display: grid;
 	gap: 8px;
-	min-width: 280px;
 	text-align: left;
 }
 
@@ -170,8 +177,8 @@ body {
 .zaan-sdt-speaker-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	column-gap: 34px;
-	row-gap: 58px;
+	column-gap: 38px;
+	row-gap: 66px;
 }
 
 .zaan-sdt-is-loading {
@@ -183,7 +190,7 @@ body {
 	position: relative;
 	overflow: visible;
 	background: transparent;
-	transition: transform 180ms ease;
+	transition: transform 220ms ease;
 }
 
 .zaan-sdt-speaker-card::after {
@@ -197,23 +204,53 @@ body {
 }
 
 .zaan-sdt-speaker-card:hover {
-	transform: translateY(-4px);
+	transform: translateY(-6px);
 }
 
 .zaan-sdt-speaker-card__media {
 	position: relative;
 	aspect-ratio: 1 / 1;
 	overflow: hidden;
+	border-radius: 0 var(--zaan-sdt-card-radius) 0 var(--zaan-sdt-card-radius);
 	background: var(--zaan-sdt-color-soft);
+	box-shadow: 0 1px 0 rgba(5, 5, 5, 0.08);
+	transition: border-radius 220ms ease, box-shadow 220ms ease;
 }
 
 .zaan-sdt-speaker-card__media::before {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
+	border-radius: inherit;
 	border: 1px solid rgba(155, 107, 24, 0.22);
 	content: "";
 	pointer-events: none;
+	transition: border-color 220ms ease;
+}
+
+.zaan-sdt-speaker-card__media::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	background: linear-gradient(180deg, transparent 58%, rgba(5, 5, 5, 0.12));
+	content: "";
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 220ms ease;
+}
+
+.zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__media {
+	border-radius: 0 78px 0 78px;
+	box-shadow: 0 18px 36px rgba(5, 5, 5, 0.12);
+}
+
+.zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__media::before {
+	border-color: rgba(198, 143, 43, 0.62);
+}
+
+.zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__media::after {
+	opacity: 1;
 }
 
 .zaan-sdt-speaker-card__image {
@@ -222,7 +259,7 @@ body {
 	object-fit: cover;
 	display: block;
 	filter: saturate(0.92);
-	transition: transform 180ms ease, filter 180ms ease;
+	transition: transform 260ms ease, filter 220ms ease;
 }
 
 .zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__image {
@@ -242,12 +279,18 @@ body {
 	color: var(--zaan-sdt-color-primary);
 	font-size: clamp(3.4rem, 7vw, 5.6rem);
 	font-weight: 900;
+	transition: color 220ms ease, transform 260ms ease;
+}
+
+.zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__fallback {
+	color: var(--zaan-sdt-color-accent-dark);
+	transform: scale(1.03);
 }
 
 .zaan-sdt-speaker-card__body {
 	display: grid;
 	gap: 8px;
-	padding: 18px 0 0;
+	padding: 20px 0 0;
 }
 
 .zaan-sdt-speaker-card__name {
@@ -255,6 +298,11 @@ body {
 	font-size: 1.23rem;
 	font-weight: 850;
 	line-height: 1.16;
+	transition: color 160ms ease;
+}
+
+.zaan-sdt-speaker-card:hover .zaan-sdt-speaker-card__name {
+	color: var(--zaan-sdt-color-accent-dark);
 }
 
 .zaan-sdt-speaker-card__role,
@@ -291,13 +339,13 @@ body {
 	margin-top: 8px;
 	border: 1px solid var(--zaan-sdt-color-primary);
 	border-radius: 0;
-	background: var(--zaan-sdt-color-primary);
-	color: #ffffff;
+	background: transparent;
+	color: var(--zaan-sdt-color-primary);
 	cursor: pointer;
 	font: inherit;
 	font-size: 0.78rem;
 	font-weight: 850;
-	padding: 0 16px;
+	padding: 0 14px;
 	text-decoration: none;
 	text-transform: uppercase;
 	transition: background 160ms ease, color 160ms ease, transform 160ms ease;
@@ -439,6 +487,11 @@ body {
 	}
 
 	.zaan-sdt-filter {
+		min-width: 0;
+	}
+
+	.zaan-sdt-controls {
+		grid-template-columns: 1fr;
 		min-width: 0;
 	}
 

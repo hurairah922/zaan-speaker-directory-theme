@@ -29,15 +29,29 @@ $organizations = zaan_sdt_get_speaker_organizations();
 					<h2 id="zaan-sdt-directory-title" class="zaan-sdt-section-title"><?php esc_html_e( 'Featured Speakers', 'zaan-speaker-directory-theme' ); ?></h2>
 				</div>
 
-				<label class="zaan-sdt-filter">
-					<span class="zaan-sdt-filter__label"><?php esc_html_e( 'Filter by Organization', 'zaan-speaker-directory-theme' ); ?></span>
-					<select class="zaan-sdt-filter__select" data-zaan-sdt-organization-filter>
-						<option value=""><?php esc_html_e( 'All organizations', 'zaan-speaker-directory-theme' ); ?></option>
-						<?php foreach ( $organizations as $organization ) : ?>
-							<option value="<?php echo esc_attr( $organization ); ?>"><?php echo esc_html( $organization ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
+				<div class="zaan-sdt-controls">
+					<label class="zaan-sdt-filter">
+						<span class="zaan-sdt-filter__label"><?php esc_html_e( 'Filter by Organization', 'zaan-speaker-directory-theme' ); ?></span>
+						<select class="zaan-sdt-filter__select" data-zaan-sdt-organization-filter>
+							<option value=""><?php esc_html_e( 'All organizations', 'zaan-speaker-directory-theme' ); ?></option>
+							<?php foreach ( $organizations as $organization ) : ?>
+								<option value="<?php echo esc_attr( $organization ); ?>"><?php echo esc_html( $organization ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</label>
+
+					<label class="zaan-sdt-filter">
+						<span class="zaan-sdt-filter__label"><?php esc_html_e( 'Sort Speakers', 'zaan-speaker-directory-theme' ); ?></span>
+						<select class="zaan-sdt-filter__select" data-zaan-sdt-speaker-sort>
+							<option value="name_asc"><?php esc_html_e( 'Name A-Z', 'zaan-speaker-directory-theme' ); ?></option>
+							<option value="name_desc"><?php esc_html_e( 'Name Z-A', 'zaan-speaker-directory-theme' ); ?></option>
+							<option value="organization_asc"><?php esc_html_e( 'Organization A-Z', 'zaan-speaker-directory-theme' ); ?></option>
+							<option value="organization_desc"><?php esc_html_e( 'Organization Z-A', 'zaan-speaker-directory-theme' ); ?></option>
+							<option value="role_asc"><?php esc_html_e( 'Role A-Z', 'zaan-speaker-directory-theme' ); ?></option>
+							<option value="role_desc"><?php esc_html_e( 'Role Z-A', 'zaan-speaker-directory-theme' ); ?></option>
+						</select>
+					</label>
+				</div>
 			</div>
 
 			<div class="zaan-sdt-status" data-zaan-sdt-status role="status" aria-live="polite"></div>

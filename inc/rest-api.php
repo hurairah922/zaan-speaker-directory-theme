@@ -59,7 +59,8 @@ function zaan_sdt_rest_permission_check( $request ) {
  */
 function zaan_sdt_rest_get_speakers( $request ) {
 	$organization = sanitize_text_field( (string) $request->get_param( 'organization' ) );
-	$query_args   = array();
+	$sort         = sanitize_key( (string) $request->get_param( 'sort' ) );
+	$query_args   = zaan_sdt_get_speaker_sort_query_args( $sort );
 
 	if ( '' !== $organization ) {
 		$query_args['meta_query'] = array(
@@ -91,6 +92,66 @@ function zaan_sdt_rest_get_speakers( $request ) {
 			'html'  => $html,
 			'count' => $count,
 		)
+	);
+}
+
+/**
+ * Build safe speaker sort query args.
+ *
+ * @param string $sort Sort key.
+ * @return array
+ */
+function zaan_sdt_get_speaker_sort_query_args( $sort ) {
+	if ( 'name_desc' === $sort ) {
+		return array(
+			'orderby' => 'title',
+			'order'   => 'DESC',
+		);
+	}
+
+	if ( 'organization_asc' === $sort ) {
+		return array(
+			'meta_key' => '_zaan_sdt_organization',
+			'orderby'  => array(
+				'meta_value' => 'ASC',
+				'title'      => 'ASC',
+			),
+		);
+	}
+
+	if ( 'organization_desc' === $sort ) {
+		return array(
+			'meta_key' => '_zaan_sdt_organization',
+			'orderby'  => array(
+				'meta_value' => 'DESC',
+				'title'      => 'ASC',
+			),
+		);
+	}
+
+	if ( 'role_asc' === $sort ) {
+		return array(
+			'meta_key' => '_zaan_sdt_job_title',
+			'orderby'  => array(
+				'meta_value' => 'ASC',
+				'title'      => 'ASC',
+			),
+		);
+	}
+
+	if ( 'role_desc' === $sort ) {
+		return array(
+			'meta_key' => '_zaan_sdt_job_title',
+			'orderby'  => array(
+				'meta_value' => 'DESC',
+				'title'      => 'ASC',
+			),
+		);
+	}
+
+	return array(
+		'orderby' => 'title',
+		'order'   => 'ASC',
 	);
 }
 
