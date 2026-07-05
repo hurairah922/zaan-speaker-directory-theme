@@ -1,13 +1,15 @@
 :root {
-	--zaan-sdt-color-ink: #111111;
-	--zaan-sdt-color-muted: #5e6470;
-	--zaan-sdt-color-border: #e5e5e5;
+	--zaan-sdt-color-ink: #0b0b0b;
+	--zaan-sdt-color-muted: #596170;
+	--zaan-sdt-color-border: #e1ded6;
 	--zaan-sdt-color-surface: #ffffff;
-	--zaan-sdt-color-soft: #f7f7f4;
-	--zaan-sdt-color-primary: #0b0b0b;
-	--zaan-sdt-color-accent: #c79b45;
-	--zaan-sdt-color-success: #157347;
-	--zaan-sdt-color-error: #b42318;
+	--zaan-sdt-color-soft: #f5efe2;
+	--zaan-sdt-color-warm: #e9dcc4;
+	--zaan-sdt-color-primary: #050505;
+	--zaan-sdt-color-accent: #c68f2b;
+	--zaan-sdt-color-accent-dark: #9b6b18;
+	--zaan-sdt-color-success: #1f7a4d;
+	--zaan-sdt-color-error: #a33a2b;
 	--zaan-sdt-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -20,7 +22,8 @@ body {
 
 .zaan-sdt-page {
 	min-height: 100vh;
-	background: var(--zaan-sdt-color-surface);
+	background:
+		linear-gradient(180deg, #ffffff 0%, #ffffff 58%, #faf7f0 100%);
 }
 
 .zaan-sdt-container {
@@ -30,7 +33,9 @@ body {
 
 .zaan-sdt-hero {
 	padding: 54px 0 30px;
-	background: #ffffff;
+	background:
+		linear-gradient(180deg, rgba(245, 239, 226, 0.5), rgba(255, 255, 255, 0) 48%),
+		#ffffff;
 	color: var(--zaan-sdt-color-ink);
 	text-align: center;
 }
@@ -52,13 +57,13 @@ body {
 }
 
 .zaan-sdt-kicker {
-	color: #1f2937;
+	color: var(--zaan-sdt-color-primary);
 	margin-bottom: 12px;
 }
 
 .zaan-sdt-hero__label {
 	margin: 0 0 22px;
-	color: #222222;
+	color: var(--zaan-sdt-color-primary);
 	font-family: Georgia, "Times New Roman", serif;
 	font-size: clamp(2rem, 4vw, 3.7rem);
 	font-weight: 500;
@@ -75,6 +80,7 @@ body {
 .zaan-sdt-hero__title {
 	max-width: 920px;
 	margin: 12px auto 0;
+	color: var(--zaan-sdt-color-primary);
 	font-size: clamp(2.35rem, 6vw, 4.9rem);
 	font-weight: 900;
 	line-height: 0.95;
@@ -91,7 +97,7 @@ body {
 
 .zaan-sdt-section {
 	padding: 24px 0 92px;
-	background: #ffffff;
+	background: transparent;
 }
 
 .zaan-sdt-toolbar {
@@ -103,6 +109,7 @@ body {
 	padding: 24px 0;
 	border-top: 1px solid var(--zaan-sdt-color-border);
 	border-bottom: 1px solid var(--zaan-sdt-color-border);
+	background: rgba(255, 255, 255, 0.74);
 }
 
 .zaan-sdt-section-title,
@@ -121,7 +128,7 @@ body {
 }
 
 .zaan-sdt-filter__label {
-	color: var(--zaan-sdt-color-muted);
+	color: var(--zaan-sdt-color-primary);
 	font-size: 0.82rem;
 	font-weight: 800;
 	text-transform: uppercase;
@@ -131,9 +138,9 @@ body {
 .zaan-sdt-booking-form input {
 	width: 100%;
 	box-sizing: border-box;
-	border: 1px solid #cfcfcf;
+	border: 1px solid #d4c8b4;
 	border-radius: 0;
-	background: #ffffff;
+	background: #fffdfa;
 	color: var(--zaan-sdt-color-ink);
 	font: inherit;
 }
@@ -141,6 +148,7 @@ body {
 .zaan-sdt-filter__select {
 	min-height: 48px;
 	padding: 0 42px 0 14px;
+	outline-color: var(--zaan-sdt-color-accent);
 }
 
 .zaan-sdt-status {
@@ -184,7 +192,7 @@ body {
 	bottom: -24px;
 	left: 0;
 	height: 1px;
-	background: var(--zaan-sdt-color-border);
+	background: linear-gradient(90deg, var(--zaan-sdt-color-border), rgba(198, 143, 43, 0.35), var(--zaan-sdt-color-border));
 	content: "";
 }
 
@@ -196,14 +204,14 @@ body {
 	position: relative;
 	aspect-ratio: 1 / 1;
 	overflow: hidden;
-	background: #eeeeea;
+	background: var(--zaan-sdt-color-soft);
 }
 
 .zaan-sdt-speaker-card__media::before {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	border: 1px solid rgba(17, 17, 17, 0.08);
+	border: 1px solid rgba(155, 107, 24, 0.22);
 	content: "";
 	pointer-events: none;
 }
@@ -228,8 +236,9 @@ body {
 	height: 100%;
 	place-items: center;
 	background:
-		linear-gradient(135deg, rgba(199, 155, 69, 0.22), rgba(17, 17, 17, 0.04)),
-		#f1f1ed;
+		radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.42), transparent 34%),
+		linear-gradient(135deg, rgba(198, 143, 43, 0.22), rgba(5, 5, 5, 0.04)),
+		var(--zaan-sdt-color-warm);
 	color: var(--zaan-sdt-color-primary);
 	font-size: clamp(3.4rem, 7vw, 5.6rem);
 	font-weight: 900;
@@ -258,7 +267,7 @@ body {
 }
 
 .zaan-sdt-speaker-card__role {
-	color: #343434;
+	color: #313131;
 	font-weight: 500;
 }
 
@@ -296,7 +305,8 @@ body {
 
 .zaan-sdt-button:hover,
 .zaan-sdt-button:focus {
-	background: #ffffff;
+	border-color: var(--zaan-sdt-color-accent);
+	background: var(--zaan-sdt-color-accent);
 	color: var(--zaan-sdt-color-primary);
 	transform: translateY(-1px);
 }
@@ -313,7 +323,7 @@ body {
 
 .zaan-sdt-empty {
 	border: 1px solid var(--zaan-sdt-color-border);
-	background: #ffffff;
+	background: #fffdfa;
 	padding: 34px;
 	color: var(--zaan-sdt-color-muted);
 	text-align: center;
@@ -349,14 +359,14 @@ body {
 .zaan-sdt-modal__backdrop {
 	position: absolute;
 	inset: 0;
-	background: rgba(17, 17, 17, 0.68);
+	background: rgba(5, 5, 5, 0.74);
 }
 
 .zaan-sdt-modal__dialog {
 	position: relative;
 	width: min(480px, 100%);
-	background: #ffffff;
-	box-shadow: 0 30px 80px rgba(17, 17, 17, 0.24);
+	background: #fffdfa;
+	box-shadow: 0 30px 80px rgba(5, 5, 5, 0.28);
 	padding: 32px;
 }
 
@@ -370,7 +380,7 @@ body {
 	place-items: center;
 	border: 1px solid var(--zaan-sdt-color-border);
 	border-radius: 0;
-	background: #ffffff;
+	background: #fffdfa;
 	color: var(--zaan-sdt-color-ink);
 	cursor: pointer;
 	font-size: 1.5rem;
@@ -400,6 +410,7 @@ body {
 .zaan-sdt-booking-form input {
 	min-height: 48px;
 	padding: 0 14px;
+	outline-color: var(--zaan-sdt-color-accent);
 }
 
 .zaan-sdt-form-message {
