@@ -1,6 +1,6 @@
 # Demo Speaker Data
 
-These sample records were seeded locally with WP-CLI after the `speaker` CPT was registered.
+These sample records can be loaded from Appearance > Speaker Demo Data after the theme is activated. The theme also shows an activation prompt asking administrators whether they want to import the sample data.
 
 | Speaker | Job Title | Organization | Portrait |
 | --- | --- | --- | --- |

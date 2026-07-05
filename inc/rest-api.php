@@ -15,6 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 function zaan_sdt_register_rest_routes() {
 	register_rest_route(
 		'zaan-sdt/v1',
+		'/nonce',
+		array(
+			'methods'             => WP_REST_Server::READABLE,
+			'callback'            => 'zaan_sdt_rest_get_nonce',
+			'permission_callback' => 'zaan_sdt_rest_public_permission_check',
+		)
+	);
+
+	register_rest_route(
+		'zaan-sdt/v1',
 		'/speakers',
 		array(
 			'methods'             => WP_REST_Server::READABLE,
@@ -34,6 +44,28 @@ function zaan_sdt_register_rest_routes() {
 	);
 }
 add_action( 'rest_api_init', 'zaan_sdt_register_rest_routes' );
+
+/**
+ * Allow public access to bootstrap endpoints.
+ *
+ * @return true
+ */
+function zaan_sdt_rest_public_permission_check() {
+	return true;
+}
+
+/**
+ * Return a fresh theme REST nonce for the current visitor/session.
+ *
+ * @return WP_REST_Response
+ */
+function zaan_sdt_rest_get_nonce() {
+	return rest_ensure_response(
+		array(
+			'restNonce' => wp_create_nonce( 'zaan_sdt_rest' ),
+		)
+	);
+}
 
 /**
  * Verify REST nonce.

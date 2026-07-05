@@ -19,4 +19,4 @@ require_once ZAAN_SDT_THEME_DIR . 'inc/meta-boxes.php';
 require_once ZAAN_SDT_THEME_DIR . 'inc/template-tags.php';
 require_once ZAAN_SDT_THEME_DIR . 'inc/rest-api.php';
 require_once ZAAN_SDT_THEME_DIR . 'inc/admin-columns.php';
-
+require_once ZAAN_SDT_THEME_DIR . 'inc/demo-data.php';

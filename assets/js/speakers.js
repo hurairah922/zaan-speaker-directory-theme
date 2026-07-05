@@ -51,6 +51,34 @@
 			});
 	}
 
+	function refreshNonce() {
+		return fetch((data.restUrl || '') + 'nonce', { method: 'GET' })
+			.then(function (response) {
+				return response.json().then(function (payload) {
+					if (!response.ok || !payload.restNonce) {
+						throw payload;
+					}
+
+					data.restNonce = payload.restNonce;
+					window.zaanSdtData = data;
+
+					return payload.restNonce;
+				});
+			});
+	}
+
+	function requestWithNonceRetry(endpoint, options) {
+		return request(endpoint, options).catch(function (error) {
+			if (!error || 'zaan_sdt_bad_nonce' !== error.code) {
+				throw error;
+			}
+
+			return refreshNonce().then(function () {
+				return request(endpoint, options);
+			});
+		});
+	}
+
 	function filterSpeakers() {
 		if (!grid || !filter) {
 			return;
@@ -67,7 +95,7 @@
 		grid.classList.add('zaan-sdt-is-loading');
 		setStatus(data.strings && data.strings.loading ? data.strings.loading : 'Loading speakers...', 'loading');
 
-		request('speakers?' + params.toString(), { method: 'GET' })
+		requestWithNonceRetry('speakers?' + params.toString(), { method: 'GET' })
 			.then(function (payload) {
 				grid.innerHTML = payload.html || '';
 				setStatus(payload.count ? '' : 'No speakers matched this organization.', payload.count ? '' : 'empty');
@@ -119,7 +147,7 @@
 		button.disabled = true;
 		setBookingMessage(data.strings && data.strings.bookingSending ? data.strings.bookingSending : 'Submitting request...', 'loading');
 
-		request('bookings', {
+		requestWithNonceRetry('bookings', {
 			method: 'POST',
 			body: JSON.stringify(payload)
 		})
