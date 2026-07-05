@@ -13,9 +13,11 @@ $organizations = zaan_sdt_get_speaker_organizations();
 <main class="zaan-sdt-page">
 	<section class="zaan-sdt-hero">
 		<div class="zaan-sdt-container zaan-sdt-hero__inner">
-			<p class="zaan-sdt-eyebrow"><?php esc_html_e( 'Global Speaker Directory', 'zaan-speaker-directory-theme' ); ?></p>
-			<h1 class="zaan-sdt-hero__title"><?php esc_html_e( 'Meet the voices shaping the next forum.', 'zaan-speaker-directory-theme' ); ?></h1>
-			<p class="zaan-sdt-hero__copy"><?php esc_html_e( 'Browse experts by organization and request a meeting through a secure, admin-managed workflow.', 'zaan-speaker-directory-theme' ); ?></p>
+			<p class="zaan-sdt-kicker"><?php esc_html_e( 'Meet Our Voices of Change', 'zaan-speaker-directory-theme' ); ?></p>
+			<p class="zaan-sdt-hero__label"><?php esc_html_e( 'Our Speakers', 'zaan-speaker-directory-theme' ); ?></p>
+			<p class="zaan-sdt-eyebrow"><?php esc_html_e( 'Discover Global Contributors', 'zaan-speaker-directory-theme' ); ?></p>
+			<h1 class="zaan-sdt-hero__title"><?php esc_html_e( 'AI Leadership for Economic Sovereignty', 'zaan-speaker-directory-theme' ); ?></h1>
+			<p class="zaan-sdt-hero__copy"><?php esc_html_e( 'Featuring researchers, innovators, and civic leaders working across digital infrastructure, public policy, and localized technology ecosystems.', 'zaan-speaker-directory-theme' ); ?></p>
 		</div>
 	</section>
 
@@ -23,8 +25,8 @@ $organizations = zaan_sdt_get_speaker_organizations();
 		<div class="zaan-sdt-container">
 			<div class="zaan-sdt-toolbar">
 				<div>
-					<p class="zaan-sdt-eyebrow"><?php esc_html_e( 'Participants', 'zaan-speaker-directory-theme' ); ?></p>
-					<h2 id="zaan-sdt-directory-title" class="zaan-sdt-section-title"><?php esc_html_e( 'Speaker Directory', 'zaan-speaker-directory-theme' ); ?></h2>
+					<p class="zaan-sdt-eyebrow"><?php esc_html_e( 'Directory', 'zaan-speaker-directory-theme' ); ?></p>
+					<h2 id="zaan-sdt-directory-title" class="zaan-sdt-section-title"><?php esc_html_e( 'Featured Speakers', 'zaan-speaker-directory-theme' ); ?></h2>
 				</div>
 
 				<label class="zaan-sdt-filter">
